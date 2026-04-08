@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Record Breaker — Track & Field World Records</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-lockup">
+        <span class="logo-tag">World Athletics</span>
+        <h1 class="logo-title">RECORD<br><em>BREAKER</em></h1>
+      </div>
+      <p class="header-sub">Select an event. Feel the scale of human limits.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Event Selector ─────────────────────────── -->
+    <section class="selector-section" aria-label="Event selection">
+      <div class="selector-inner">
+        <label for="event-select" class="selector-label">
+          <span class="label-num">01</span> Choose Your Event
+        </label>
+        <div class="select-wrapper">
+          <select id="event-select" aria-label="Select a track and field event">
+            <option value="" disabled selected>— Select an event —</option>
+            <optgroup label="⚡ Sprints">
+              <option value="100m_men">100m Men</option>
+              <option value="100m_women">100m Women</option>
+              <option value="200m_men">200m Men</option>
+              <option value="200m_women">200m Women</option>
+              <option value="400m_men">400m Men</option>
+              <option value="400m_women">400m Women</option>
+            </optgroup>
+            <optgroup label="🏃 Middle Distance">
+              <option value="800m_men">800m Men</option>
+              <option value="800m_women">800m Women</option>
+              <option value="1500m_men">1500m Men</option>
+              <option value="1500m_women">1500m Women</option>
+              <option value="mile_men">Mile Men</option>
+              <option value="mile_women">Mile Women</option>
+            </optgroup>
+            <optgroup label="🌍 Long Distance">
+              <option value="5000m_men">5000m Men</option>
+              <option value="5000m_women">5000m Women</option>
+              <option value="10000m_men">10,000m Men</option>
+              <option value="10000m_women">10,000m Women</option>
+              <option value="marathon_men">Marathon Men</option>
+              <option value="marathon_women">Marathon Women</option>
+            </optgroup>
+            <optgroup label="🚧 Hurdles &amp; Steeplechase">
+              <option value="110mh_men">110m Hurdles Men</option>
+              <option value="100mh_women">100m Hurdles Women</option>
+              <option value="400mh_men">400m Hurdles Men</option>
+              <option value="400mh_women">400m Hurdles Women</option>
+              <option value="3000msc_men">3000m Steeplechase Men</option>
+              <option value="3000msc_women">3000m Steeplechase Women</option>
+            </optgroup>
+            <optgroup label="🦘 Jumps">
+              <option value="high_jump_men">High Jump Men</option>
+              <option value="high_jump_women">High Jump Women</option>
+              <option value="long_jump_men">Long Jump Men</option>
+              <option value="long_jump_women">Long Jump Women</option>
+              <option value="triple_jump_men">Triple Jump Men</option>
+              <option value="triple_jump_women">Triple Jump Women</option>
+              <option value="pole_vault_men">Pole Vault Men</option>
+              <option value="pole_vault_women">Pole Vault Women</option>
+            </optgroup>
+            <optgroup label="💥 Throws">
+              <option value="shot_put_men">Shot Put Men</option>
+              <option value="shot_put_women">Shot Put Women</option>
+              <option value="discus_men">Discus Men</option>
+              <option value="discus_women">Discus Women</option>
+              <option value="hammer_men">Hammer Throw Men</option>
+              <option value="hammer_women">Hammer Throw Women</option>
+              <option value="javelin_men">Javelin Men</option>
+              <option value="javelin_women">Javelin Women</option>
+            </optgroup>
+            <optgroup label="🧠 Reaction Time">
+              <option value="reaction_time">Devon Allen — Fastest Reaction (DQ)</option>
+            </optgroup>
+          </select>
+          <div class="select-arrow" aria-hidden="true">▼</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Loading ────────────────────────────────── -->
+    <div class="loading" id="loading" hidden aria-live="polite">
+      <div class="loading-track">
+        <div class="loading-runner" aria-hidden="true">🏃</div>
+      </div>
+      <p>Fetching from Wikipedia &amp; YouTube…</p>
+    </div>
+
+    <!-- ── Error ──────────────────────────────────── -->
+    <div class="error-msg" id="error-msg" hidden role="alert">
+      <span aria-hidden="true">⚠️</span>
+      <span id="error-text"></span>
+    </div>
+
+    <!-- ── Record Card ────────────────────────────── -->
+    <section class="record-section" id="record-section" aria-live="polite" aria-label="World record details" hidden>
+      <div class="record-card">
+        <div class="record-header">
+          <div class="record-meta">
+            <span class="record-badge">WORLD RECORD</span>
+            <span class="record-gender" id="record-gender"></span>
+          </div>
+          <h2 class="record-event-name" id="record-event-name"></h2>
+        </div>
+
+        <div class="record-stats-row">
+          <div class="record-stat">
+            <span class="stat-label">Record</span>
+            <span class="stat-value" id="record-value"></span>
+          </div>
+          <div class="record-stat">
+            <span class="stat-label">Athlete</span>
+            <span class="stat-value stat-name" id="record-athlete"></span>
+          </div>
+          <div class="record-stat">
+            <span class="stat-label">Nation</span>
+            <span class="stat-value" id="record-nation"></span>
+          </div>
+          <div class="record-stat">
+            <span class="stat-label">Year</span>
+            <span class="stat-value" id="record-year"></span>
+          </div>
+        </div>
+
+        <blockquote class="record-flavor" id="record-flavor"></blockquote>
+
+        <!-- Wikipedia bio (populated by JS) -->
+        <div class="wiki-bio-box" id="wiki-bio-box" hidden>
+          <div class="wiki-bio-inner">
+            <img class="wiki-bio-img" id="wiki-bio-img" src="" alt="" hidden />
+            <div class="wiki-bio-text-wrap">
+              <span class="wiki-bio-source">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Wikipedia
+              </span>
+              <p class="wiki-bio-text" id="wiki-bio-text"></p>
+              <a class="wiki-bio-link" id="wiki-bio-link" href="#" target="_blank" rel="noopener">Read full article ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Visualization ─────────────────────────── -->
+    <section class="viz-section" id="viz-section" aria-label="Interactive visualization" hidden>
+      <div class="viz-header">
+        <span class="label-num">02</span>
+        <h3 class="viz-title" id="viz-title">Put It In Perspective</h3>
+      </div>
+      <div class="viz-container" id="viz-container"></div>
+    </section>
+
+    <!-- ── YouTube Section ───────────────────────── -->
+    <section class="yt-section" id="yt-section" aria-label="World record video" hidden>
+      <div class="viz-header">
+        <span class="label-num">03</span>
+        <h3 class="viz-title">Watch The Record</h3>
+      </div>
+      <div id="yt-container"></div>
+      <p class="geo-error" id="yt-error" hidden></p>
+    </section>
+
+    <!-- Legacy geo section (hidden by JS) -->
+    <section id="geo-section" hidden></section>
+
+  </main>
+
+  <footer>
+    <p>Record data from <a href="https://worldathletics.org" target="_blank" rel="noopener">World Athletics</a>. Athlete bios via <a href="https://www.mediawiki.org/wiki/REST_API" target="_blank" rel="noopener">Wikipedia REST API</a>. Videos via <a href="https://developers.google.com/youtube/v3" target="_blank" rel="noopener">YouTube Data API v3</a>.</p>
+    <p class="footer-apis">
+      <span>Wikipedia REST API (Data)</span>
+      <span>YouTube Data API v3 (Data)</span>
+      <span>Web Performance API (Browser)</span>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
